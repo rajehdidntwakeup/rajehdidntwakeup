@@ -10,13 +10,16 @@
   <a href="https://github.com/rajehdidntwakeup?tab=followers">
     <img alt="followers" src="https://img.shields.io/github/followers/rajehdidntwakeup?color=58a6ff&label=Followers&logo=github&style=for-the-badge" />
   </a>
-  <img alt="stars" src="https://img.shields.io/badge/dynamic/json?color=58a6ff&label=Stars&query=%24.stars&url=https%3A%2F%2Fapi.github.starcount.com%2Fusers%2Frajehdidntwakeup&style=for-the-badge&logo=github" />
-  <img alt="repos" src="https://img.shields.io/badge/Repos-25-blue?style=for-the-badge&logo=github" />
+  <img alt="repos" src="https://img.shields.io/badge/dynamic/json?color=58a6ff&label=Repos&query=%24.public_repos&url=https%3A%2F%2Fapi.github.com%2Fusers%2Frajehdidntwakeup&style=for-the-badge&logo=github" />
 </div>
 
 **🤖 Building autonomous systems that think** · **🏋️ Athlete · 🍳 Cook · ✈️ Traveler**
 > *"First, solve the problem. Then, write the code."*
 
+</div>
+
+<div align="center">
+  <img src="assets/koi-pond.svg" width="800" alt="Pixel koi pond" />
 </div>
 
 ---
@@ -54,7 +57,7 @@
 
 [🏋️ **GymSync**](https://github.com/rajehdidntwakeup/gymsync) · Full-stack fitness tracking with JWT auth & Docker deployment · `Spring Boot` `React Native` `PostgreSQL`
 
-[🏥 **Gamified Evidence-Based Nursing**](https://github.com/rajehdidntwakeup/GamifiedEvidenceBasedNursing) · Gamified platform for nursing education · `Java` `Spring Boot` `React`
+[🔍 **AI Detector — Local Lens**](https://github.com/rajehdidntwakeup/ai-detector) · Fully local, offline AI-text detector with windowed CPU inference & privacy-first design · `Python` `Transformers` `PyTorch`
 
 </div>
 

@@ -96,7 +96,7 @@ function cardDefs(id) {
 
 // ===== STATS SVG =====
 function generateStatsSVG(user, repos, calendar) {
-  const totalContribs = calendar ? calendar.totalContributions : user.public_repos;
+  const totalContribs = calendar ? calendar.totalContributions : null;
   const totalStars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
   const totalForks = repos.reduce((s, r) => s + (r.forks_count || 0), 0);
 
@@ -105,7 +105,7 @@ function generateStatsSVG(user, repos, calendar) {
     { icon: '⭐', label: 'Total Stars', value: totalStars.toLocaleString() },
     { icon: '📦', label: 'Total Repos', value: repos.length.toLocaleString() },
     { icon: '🍴', label: 'Total Forks', value: totalForks.toLocaleString() },
-    { icon: '🔥', label: 'Contributions', value: typeof totalContribs === 'number' ? totalContribs.toLocaleString() : totalContribs },
+    { icon: '🔥', label: 'Contributions', value: typeof totalContribs === 'number' ? totalContribs.toLocaleString() : 'N/A' },
   ];
   const h = pad + headerH + rows.length * rowH + pad;
 
@@ -170,12 +170,13 @@ function generateStreakSVG(calendar) {
     const y = pad + headerH + i * itemH;
     const valueFill = item.accent ? ACCENT : TEXT_PRIMARY;
     const glowFilter = item.accent ? ' filter="url(#streak-glow)"' : '';
-    // Mini fire bar visualization
-    const barWidth = Math.min(200, Math.max(8, parseInt(item.value) * 2));
+    // Mini fire bar visualization (scaled against longest streak)
+    const maxDays = Math.max(longestStreak, 1);
+    const barWidth = (v) => Math.min(200, Math.max(8, 200 * (v / maxDays)));
     svg += `
   <text x="${pad}" y="${y + 16}" fill="${TEXT_SECONDARY}" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">${item.icon}  ${escXml(item.label)}</text>
   <text x="${W - pad}" y="${y + 16}" fill="${valueFill}" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end"${glowFilter}>${escXml(item.value)}</text>
-  <rect x="${pad}" y="${y + 26}" width="${barWidth}" height="6" rx="3" fill="url(#streak-accentGrad)" opacity="0.6"/>`;
+  <rect x="${pad}" y="${y + 26}" width="${barWidth(parseInt(item.value))}" height="6" rx="3" fill="url(#streak-accentGrad)" opacity="0.6"/>`;
   });
 
   svg += `\n</svg>`;
@@ -286,6 +287,7 @@ function generateActivityGraphSVG(calendar) {
 async function main() {
   console.log('Fetching user data...');
   const user = await restGet(`/users/${USERNAME}`);
+  if (!user.login) throw new Error(`Unexpected /users response: ${JSON.stringify(user).slice(0, 200)}`);
   console.log(`User: ${user.login}, Public repos: ${user.public_repos}`);
 
   console.log('Fetching repos...');
@@ -307,9 +309,8 @@ async function main() {
   ];
 
   svgPairs.forEach(([name, content]) => {
-    fs.writeFileSync(name, content);
     fs.writeFileSync(`dist/${name}`, content);
-    console.log(`✓ ${name}`);
+    console.log(`✓ dist/${name}`);
   });
 
   console.log('\nAll SVGs generated!');
