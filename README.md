@@ -19,7 +19,7 @@
 </div>
 
 <div align="center">
-  <img src="assets/koi-pond.svg" width="800" alt="Pixel koi pond" />
+  <img src="assets/koi-pond.svg" width="800" alt="Four koi formed from tiny luminous characters swim through dappled jade water beside pink water lilies" />
 </div>
 
 ---
